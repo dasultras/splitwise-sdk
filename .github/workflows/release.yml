@@ -126,7 +126,7 @@ jobs:
       - name: Create version sync PR
         if: ${{ !inputs.dry_run && steps.release_result.outputs.released == 'true' }}
         id: version_pr
-        uses: peter-evans/create-pull-request@v7
+        uses: peter-evans/create-pull-request@v8
         with:
           token: ${{ secrets.RELEASE_PR_TOKEN || secrets.GITHUB_TOKEN }}
           commit-message: "chore(release): sync package version to ${{ steps.release_result.outputs.version }}"
